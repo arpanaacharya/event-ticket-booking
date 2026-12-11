@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --color-mist: #eef1f6;     /* page */
+  --color-ink: #0f1b2d;      /* text, headers */
+  --color-signal: #2b4eff;   /* primary action */
+  --color-stub: #ffc93c;     /* ticket stub / highlights */
+  --color-slate: #5b667a;    /* secondary text */
+}
+
+body { @apply bg-mist text-ink font-sans antialiased; }
+:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 2px; }
+
+/* The ticket: a notch on each side of the perforation. */
+.ticket { position: relative; }
+.ticket::before, .ticket::after {
+  content: ""; position: absolute; right: 7.5rem; width: 1.25rem; height: 1.25rem;
+  background: var(--color-mist); border-radius: 9999px; z-index: 1;
+}
+.ticket::before { top: -0.625rem; }
+.ticket::after { bottom: -0.625rem; }
+@media (max-width: 639px) {
+  .ticket::before, .ticket::after { right: auto; left: auto; display: none; }
+}
